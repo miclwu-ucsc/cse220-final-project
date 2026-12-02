@@ -2,7 +2,7 @@
   "descriptor_type":"simulation",
   "architecture":"golden_cove",
   "_experiment":"The name of the experiment. scarab-infra will create a new folder named containing all files needed to execute the simulation in the <ROOT_DIR>/simulations/<experiment> directory. The folder will also contain all generated simulation statistics/outputs.",
-  "experiment":"wu_michael_finalproject",
+  "experiment":"lab4exp_wu_michael",
   "workload_manager":"manual",
   "root_dir" : "/home/miclwu/",
   "application_dir": "/home/miclwu/applications",
