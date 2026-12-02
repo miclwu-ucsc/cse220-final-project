@@ -1,0 +1,9 @@
+### CSE 220 Final Project
+# Michael Wu
+
+All files located in `scarab` are my new or modified source code files. I did not upload my entire `scarab` repository due to its large size. I successfully compiled `scarab_c3a18fe` with these source code changes on my own machine.
+Note that my source code changes add a new custom PC-indexed prefetcher, called IPSTRIDE (referred to in parameters as TYPE_IPSTRIDE). In my final presentation I referred to this prefetcher as PCSTRIDE, since I felt IPSTRIDE was not as clear.
+
+`wu_michael_finalproject.json` is a descriptor file for a `scarab-infra` simulation. It contains two configurations, the baseline `golden_cove` config and my custom final project configuration `pref_final_design`.
+The `root_dir`, `application_dir`, `scarab_path`, and `traces_dir` fields of the .json file are configured to my local machine.
+Also, note that the `binary` field for the custom configuration `pref_final_design` is set to `null`, so that `./sci --build-scarab` will compile a new binary with my source code changes.
