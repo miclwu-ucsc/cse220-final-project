@@ -1,0 +1,13 @@
+/* PC-indexed stride prefetcher (ipstride) */
+DEF_PARAM( pref_ipstride_table_n        , PREF_IPSTRIDE_TABLE_N        , uns  , uns  , 64    ,    )
+DEF_PARAM( pref_ipstride_conf_max       , PREF_IPSTRIDE_CONF_MAX       , uns  , uns  , 3     ,    )
+/* confidence needed before prefetching (stride seen this many times in a row) */
+DEF_PARAM( pref_ipstride_conf_thresh    , PREF_IPSTRIDE_CONF_THRESH    , uns  , uns  , 1     ,    )
+/* max prefetches issued per training event */
+DEF_PARAM( pref_ipstride_degree         , PREF_IPSTRIDE_DEGREE         , uns  , uns  , 2     ,    )
+/* how many strides ahead of the demand stream the prefetch frontier may run */
+DEF_PARAM( pref_ipstride_distance       , PREF_IPSTRIDE_DISTANCE       , uns  , uns  , 8     ,    )
+/* strides larger than this many cache lines are not prefetched */
+DEF_PARAM( pref_ipstride_max_stride     , PREF_IPSTRIDE_MAX_STRIDE     , uns  , uns  , 256   ,    )
+/* allocate a table entry on a hit too (default: misses only) */
+DEF_PARAM( pref_ipstride_alloc_on_hit   , PREF_IPSTRIDE_ALLOC_ON_HIT   , Flag , Flag , FALSE ,    )

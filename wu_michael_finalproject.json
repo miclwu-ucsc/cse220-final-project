@@ -1,0 +1,52 @@
+{
+  "descriptor_type":"simulation",
+  "architecture":"golden_cove",
+  "_experiment":"The name of the experiment. scarab-infra will create a new folder named containing all files needed to execute the simulation in the <ROOT_DIR>/simulations/<experiment> directory. The folder will also contain all generated simulation statistics/outputs.",
+  "experiment":"wu_michael_finalproject",
+  "workload_manager":"manual",
+  "root_dir" : "/home/miclwu/",
+  "application_dir": "/home/miclwu/applications",
+  "scarab_path": "/home/miclwu/cse220/scarab",
+  "scarab_build":"opt",
+  "traces_dir": "/home/miclwu/traces",
+  "top_simpoint":true,
+  "simulations": [
+    {
+      "suite": "spec2017",
+      "subsuite": "rate_int_v2",
+      "workload": null,
+      "cluster_id": null,
+      "simulation_type": null,
+      "warmup": null
+    }
+  ],
+  "_configurations":"scarab configurations to sweep. slurm_options passes extra arguments to sbatch (ignored for manual runner); '--mem' is no longer needed here as memory is scheduled per-simpoint automatically. memory_overhead_mb (optional, default 0) adds a fixed MB overhead on top of the per-simpoint base memory for configs that allocate extra Scarab structures. Options: https://slurm.schedmd.com/sbatch.html",
+  "configurations":{
+    "baseline":{
+      "params":"",
+      "binary":"scarab_c3a18fe",
+      "slurm_options":"",
+      "memory_overhead_mb":0
+    },
+    "pref_final_design":{
+      "params": "--pref_framework_on 1 --pref_num_dcache_prefetchers 2 --pref_dcache_prefetchers TYPE_IPSTRIDE,DEST_DCACHE,TYPE_STREAM,DEST_DCACHE --pref_num_mlc_prefetchers 3 --pref_mlc_prefetchers TYPE_IPSTRIDE,DEST_MLC,TYPE_MARKOV,DEST_MLC,TYPE_STREAM,DEST_MLC --pref_markov_num_entries 4096 --pref_markov_num_next_states 4",
+      "binary": null,
+      "slurm_options":"",
+      "memory_overhead_mb":0
+    }
+  },
+  "_collect_stats":"Stats collection settings for ./sci --collect-stats. configs: optional list of configuration names to collect (null or omitted = all configurations).",
+  "collect_stats":{
+    "configs":null
+  },
+  "_visualize":"Visualization settings for ./sci --visualize. Configure baseline and counters.",
+  "visualize":{
+    "baseline":"baseline",
+    "configs":[
+      "pref_final_design"
+    ],
+    "counters":[
+      "IPC"
+    ]
+  }
+}
